@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1C1A17" />
+  <meta name="screen-orientation" content="portrait" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>Sushii</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <div id="bubbles"></div>
+
+    <!-- loading -->
+    <section id="loading" class="screen">
+      <div class="logo" aria-label="Sushii"><span>S</span><span>U</span><span>S</span><span>H</span><span>I</span><span>I</span></div>
+      <div class="load-bar"><i id="loadFill"></i></div>
+      <p class="load-label" id="loadLabel">Sharpening knives</p>
+    </section>
+
+    <!-- lobby -->
+    <section id="lobby" class="screen hidden">
+      <header class="topbar">
+        <div class="chip level-chip">
+          <div class="lv-box"><small>LV</small><b id="lobbyLevel">1</b></div>
+          <div class="xp"><div class="xp-track"><i id="lobbyXp"></i></div><small id="lobbyXpLabel">0 / 5 XP</small></div>
+        </div>
+        <div class="chip coin-chip"><span class="coin-ico"></span><b id="lobbyCoins">0</b></div>
+      </header>
+
+      <div class="lobby-mid">
+        <div class="noren"><span></span><span></span><span></span><span></span></div>
+        <div class="logo big" aria-label="Sushii"><span>S</span><span>U</span><span>S</span><span>H</span><span>I</span><span>I</span></div>
+        <p class="tagline">すしい · <span id="lobbyDay">Day 1</span></p>
+      </div>
+
+      <div class="lobby-bottom">
+        <div class="shift-card">
+          <div class="shift-row"><span>Tonight</span><b id="shiftGuests">8 guests</b></div>
+          <div class="shift-row"><span>Menu</span><b id="shiftMenu">2 dishes</b></div>
+          <div class="shift-row"><span>Served all-time</span><b id="shiftServed">0</b></div>
+        </div>
+        <button class="btn primary enter" id="btnEnter"><span>Enter shop</span><small>Open the doors</small></button>
+        <div class="tiles">
+          <button class="btn tile" id="btnRecipes"><i class="ico" data-ico="book"></i><span>Recipes</span></button>
+          <button class="btn tile" id="btnUpgrades"><i class="ico" data-ico="up"></i><span>Upgrades</span></button>
+          <button class="btn tile" id="btnSound"><i class="ico" data-ico="sound"></i><span>Sound</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- game HUD -->
+    <section id="hud" class="hidden">
+      <header class="topbar">
+        <button class="btn sq small" id="btnPause" aria-label="Pause"><i class="ico" data-ico="pause"></i></button>
+        <div class="chip coin-chip"><span class="coin-ico"></span><b id="hudCoins">0</b></div>
+        <div class="chip level-chip compact">
+          <div class="lv-box"><small>LV</small><b id="hudLevel">1</b></div>
+          <div class="xp"><div class="xp-track"><i id="hudXp"></i></div></div>
+        </div>
+        <div class="chip guests-chip"><small>Guests</small><b id="hudGuests">0/8</b></div>
+      </header>
+      <div id="tickets"></div>
+      <div id="toast"></div>
+
+      <div id="sheet">
+        <div class="sheet-head">
+          <div class="who">
+            <b id="sheetName">Tap someone</b>
+            <small id="sheetStatus">Customers and chefs take orders from you</small>
+          </div>
+          <button class="btn sq small ghost" id="sheetClose" aria-label="Close"><i class="ico" data-ico="close"></i></button>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </section>
+
+    <!-- modal -->
+    <div id="modal" class="hidden">
+      <div class="panel">
+        <div class="panel-head"><b id="modalTitle">Title</b><button class="btn sq small ghost" id="modalClose" aria-label="Close"><i class="ico" data-ico="close"></i></button></div>
+        <div class="panel-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div id="rotate">
+      <div class="rot-card"><div class="phone"></div><b>Turn your phone upright</b><small>Sushii is played in portrait</small></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

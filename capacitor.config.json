@@ -1,0 +1,12 @@
+{
+  "appId": "com.sushii.game",
+  "appName": "Sushii",
+  "webDir": "dist",
+  "backgroundColor": "#1c1a17",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#1c1a17",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}
