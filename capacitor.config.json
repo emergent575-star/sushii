@@ -1,11 +1,11 @@
 {
-  "appId": "com.sushii.game",
-  "appName": "Sushii",
+  "appId": "com.kawaii.game",
+  "appName": "Kawaii",
   "webDir": "dist",
-  "backgroundColor": "#1c1a17",
+  "backgroundColor": "#ffe4ec",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#1c1a17",
+    "backgroundColor": "#ffe4ec",
     "scrollEnabled": false,
     "allowsLinkPreview": false
   }

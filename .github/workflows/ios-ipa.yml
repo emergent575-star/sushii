@@ -47,16 +47,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package Sushii.ipa
+      - name: Package Kawaii.ipa
         run: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qr Sushii.ipa Payload
-          ls -lh Sushii.ipa
+          zip -qr Kawaii.ipa Payload
+          ls -lh Kawaii.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Sushii-ipa
-          path: Sushii.ipa
+          name: Kawaii-ipa
+          path: Kawaii.ipa
           retention-days: 30

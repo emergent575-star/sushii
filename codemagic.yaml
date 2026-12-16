@@ -1,6 +1,6 @@
 workflows:
   ios-unsigned-ipa:
-    name: Sushii unsigned IPA
+    name: Kawaii unsigned IPA
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -39,12 +39,12 @@ workflows:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build
-      - name: Package Sushii.ipa
+      - name: Package Kawaii.ipa
         script: |
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qr Sushii.ipa Payload
-          ls -lh Sushii.ipa
+          zip -qr Kawaii.ipa Payload
+          ls -lh Kawaii.ipa
     artifacts:
-      - Sushii.ipa
+      - Kawaii.ipa

@@ -1,38 +1,32 @@
-// Small flat SVG glyphs for ingredients and UI. Drawn on a 48x48 grid, 2.5px ink outlines.
-const ink = '#1C1A17';
-const wrap = (body) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
+// Chunky square-cornered icons, ink stroke on transparent.
+const S = (body, vb = 24) => `<svg viewBox="0 0 ${vb} ${vb}" fill="none" stroke="#2a1f2d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
 
-export const ING_SVG = {
-  rice: wrap(`<path d="M8 32 Q24 6 40 32 Z" fill="#FFFDF6"/><path d="M6 32h36v4a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#5C7C8A"/><path d="M18 24l2-1M26 20l2 1M23 28l2-1" stroke-width="2"/>`),
-  nori: wrap(`<rect x="9" y="9" width="30" height="30" fill="#24312A"/><path d="M15 9v30M21 9v30M27 9v30M33 9v30" stroke="#3E5446" stroke-width="1.5"/>`),
-  salmon: wrap(`<path d="M7 30 Q8 16 24 15 Q40 14 41 26 Q40 34 24 34 Q9 35 7 30Z" fill="#F28B5B"/><path d="M15 18 Q19 25 15 33M23 16 Q27 25 23 34M31 16 Q35 25 31 33" stroke="#FFE3D2" stroke-width="2.5"/>`),
-  tuna: wrap(`<path d="M8 17h32l-3 16H11z" fill="#C9343C"/><path d="M14 22h20" stroke="#E46C70" stroke-width="2"/>`),
-  egg: wrap(`<rect x="8" y="14" width="32" height="20" rx="2" fill="#F5C33B"/><path d="M8 21h32M8 27h32" stroke="#D99B1A" stroke-width="2"/>`),
-  shrimp: wrap(`<path d="M36 12 Q14 10 12 28 Q12 38 22 38 Q16 30 22 24 Q28 20 38 22 Z" fill="#F28B5B"/><path d="M20 15l3 7M27 13l1 8M33 13l0 8" stroke="#FFE3D2" stroke-width="2"/><path d="M36 12l6-4M38 22l5 2"/>`),
-  noodles: wrap(`<path d="M8 26h32a16 16 0 0 1-32 0z" fill="#FFFDF6"/><path d="M14 24 q3-10 6 0 q3-10 6 0 q3-10 6 0" fill="none" stroke="#E8C36A" stroke-width="3"/><path d="M8 26h32"/>`),
-  broth: wrap(`<path d="M7 22h34a17 15 0 0 1-34 0z" fill="#8F2A2F"/><ellipse cx="24" cy="22" rx="17" ry="4" fill="#C9864D"/><path d="M18 14q-2-3 0-6M26 14q-2-3 0-6" fill="none" stroke-width="2"/>`),
-  dough: wrap(`<path d="M10 32 Q10 16 24 14 Q38 16 38 32 Z" fill="#F1E2C4"/><path d="M24 14 Q22 22 17 30M24 14 Q26 22 31 30M24 14v17" stroke="#C9B48E" stroke-width="2"/><path d="M8 32h32" />`),
-  veg: wrap(`<path d="M24 40 Q8 30 12 12 Q30 10 36 26 Q36 36 24 40Z" fill="#8DB33A"/><path d="M24 40 Q22 26 14 16" fill="none" stroke="#5E7E22" stroke-width="2"/>`),
-  mochi: wrap(`<circle cx="14" cy="24" r="7" fill="#9CC34B"/><circle cx="24" cy="24" r="7" fill="#FFFDF6"/><circle cx="34" cy="24" r="7" fill="#E07A9A"/>`),
-  sugar: wrap(`<path d="M12 18l12-7 12 7v14l-12 7-12-7z" fill="#FFFDF6"/><path d="M12 18l12 7 12-7M24 25v14" fill="none"/>`),
+export const ICONS = {
+  grid: S('<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1" fill="#2a1f2d"/>'),
+  bag: S('<path d="M4.5 8.5h15l-1.2 11.5H5.7z" fill="#fff6ec"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/>'),
+  gear: S('<path d="M12 2.8l2 2.4 3-.6.9 3 2.8 1.3-1 2.9 1 2.9-2.8 1.3-.9 3-3-.6-2 2.4-2-2.4-3 .6-.9-3-2.8-1.3 1-2.9-1-2.9 2.8-1.3.9-3 3 .6z" fill="#fff6ec"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1"/>'),
+  pause: S('<rect x="6" y="5" width="4" height="14" rx="1" fill="#2a1f2d"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#2a1f2d"/>'),
+  close: S('<path d="M6 6l12 12M18 6L6 18" stroke-width="3.2"/>'),
+  play: S('<path d="M7 4.5v15l12-7.5z" fill="#2a1f2d"/>'),
+  home: S('<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5" fill="#fff6ec"/><rect x="10" y="14" width="4" height="6"/>'),
+  retry: S('<path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M18 3.5v4.5h-4.5"/>'),
+  next: S('<path d="M5 12h13M13 6l6 6-6 6" stroke-width="3"/>'),
+  shield: S('<path d="M12 3l7.5 3v6c0 4.5-3.3 7.6-7.5 9-4.2-1.4-7.5-4.5-7.5-9V6z" fill="#fff6ec"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+  magnet: S('<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" fill="#fff6ec"/><path d="M5 8h4M15 8h4"/>'),
+  paw: S('<rect x="7" y="12" width="10" height="8" rx="3" fill="#2a1f2d"/><rect x="3.5" y="8" width="3.6" height="4.4" rx="1.6" fill="#2a1f2d"/><rect x="8" y="4" width="3.4" height="4.6" rx="1.6" fill="#2a1f2d"/><rect x="12.6" y="4" width="3.4" height="4.6" rx="1.6" fill="#2a1f2d"/><rect x="16.9" y="8" width="3.6" height="4.4" rx="1.6" fill="#2a1f2d"/>', 24),
+  sound: S('<path d="M4 9.5h4l5-4v13l-5-4H4z" fill="#fff6ec"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>'),
+  heart: S('<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z" fill="#ff7aa8"/>'),
+  lock: S('<rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="#fff6ec"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
 };
 
-export const COIN_SVG = `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="19" fill="#F5C33B" stroke="${ink}" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#D99B1A" stroke-width="2.5"/><rect x="20" y="20" width="8" height="8" fill="${ink}" transform="rotate(45 24 24)"/></svg>`;
+// filled sprites used inside chips and stars
+export const COIN = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#ffd23f" stroke="#2a1f2d" stroke-width="2.6"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="none" stroke="#e8a92a" stroke-width="2.4"/></svg>`;
+export const STAR = (on = true) => `<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" fill="${on ? '#ffd23f' : '#ffe9d6'}" stroke="#2a1f2d" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+export const FLAG = `<svg viewBox="0 0 24 24"><path d="M5 21V3" stroke="#2a1f2d" stroke-width="2.8" stroke-linecap="round"/><path d="M6 4h13v9H6z" fill="#fff" stroke="#2a1f2d" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 4h4.3v4.5H6zM14.6 4h4.4v4.5h-4.4zM10.3 8.5h4.3V13h-4.3z" fill="#2a1f2d"/></svg>`;
 
-export const STAR_SVG = (on) => `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on ? '#F5C33B' : '#E2D6BC'}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-
-export const UI_SVG = {
-  pause: `<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>`,
-  close: `<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
-  sound: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8q3 4 0 8" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`,
-  mute: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2"/></svg>`,
-  knife: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 17L17 3l3 3-9 9z" fill="currentColor"/><path d="M11 15l-4 4-2-2 4-4"/></svg>`,
-  seat: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="5" width="16" height="5"/><rect x="6" y="10" width="3" height="10"/><rect x="15" y="10" width="3" height="10"/></svg>`,
-  pad: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
-  plate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M7 13q5-6 10 0" fill="currentColor"/></svg>`,
-  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
-  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>`,
-  up: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>`,
-  hand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20c-4 0-6-3-6-6V9a1.5 1.5 0 0 1 3 0v3V5a1.5 1.5 0 0 1 3 0v6V4a1.5 1.5 0 0 1 3 0v7V6a1.5 1.5 0 0 1 3 0v8c0 3-2 6-6 6z"/></svg>`,
-  coinBag: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>`,
-};
+export function hydrateIcons(root = document) {
+  root.querySelectorAll('[data-ico]').forEach((el) => { if (!el.firstChild) el.innerHTML = ICONS[el.dataset.ico] || ''; });
+  root.querySelectorAll('.coin-ico').forEach((el) => { if (!el.firstChild) el.innerHTML = COIN; });
+  root.querySelectorAll('.star-ico').forEach((el) => { if (!el.firstChild) el.innerHTML = STAR(true); });
+  root.querySelectorAll('.flag-ico').forEach((el) => { if (!el.firstChild) el.innerHTML = FLAG; });
+}

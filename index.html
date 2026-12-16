@@ -6,92 +6,65 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#1C1A17" />
-  <meta name="screen-orientation" content="portrait" />
+  <meta name="theme-color" content="#ffe4ec" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Sushii</title>
-  <meta name="claude:search" content="Sushii is a portrait mobile restaurant management game set in a 3D sushi shop seen from above. Players tap guests to seat them and take orders, then tap the panda chef to build each dish from ingredients and serve it, earning 100 coins per happy customer. Square, paper-and-ink styled buttons, a lobby with coins and level, upgrades and a recipe book. Similar to cooking and diner-dash style time management games." />
+  <title>Kawaii</title>
+  <meta name="claude:search" content="Kawaii is a portrait mobile side-scrolling platformer with a cute 3D orange tabby cat that gallops on four legs, seen from the side like a 2D game. Tap to jump and tap again in the air to flip over crates, hurdles, gaps, spikes, rolling balls and bees, collecting square coins to the finish flag. Chunky squared pastel buttons, a lobby with coins and level, a level map, a shop and star ratings. Similar to endless runner and auto-runner platform games." />
 </head>
 <body>
   <div id="app">
     <canvas id="scene"></canvas>
-    <div id="bubbles"></div>
 
-    <!-- loading -->
     <section id="loading" class="screen">
-      <div class="logo" aria-label="Sushii"><span>S</span><span>U</span><span>S</span><span>H</span><span>I</span><span>I</span></div>
+      <div class="logo" aria-label="Kawaii"><span>K</span><span>A</span><span>W</span><span>A</span><span>I</span><span>I</span></div>
       <div class="load-bar"><i id="loadFill"></i></div>
-      <p class="load-label" id="loadLabel">Sharpening knives</p>
     </section>
 
     <!-- lobby -->
     <section id="lobby" class="screen hidden">
       <header class="topbar">
-        <div class="chip level-chip">
-          <div class="lv-box"><small>LV</small><b id="lobbyLevel">1</b></div>
-          <div class="xp"><div class="xp-track"><i id="lobbyXp"></i></div><small id="lobbyXpLabel">0 / 5 XP</small></div>
-        </div>
-        <div class="chip coin-chip"><span class="coin-ico"></span><b id="lobbyCoins">0</b></div>
+        <div class="chip lv"><small>LV</small><b id="lobbyLevel">1</b></div>
+        <div class="chip stars"><span class="star-ico"></span><b id="lobbyStars">0</b></div>
+        <div class="chip coins"><span class="coin-ico"></span><b id="lobbyCoins">0</b></div>
       </header>
-
-      <div class="lobby-mid">
-        <div class="noren"><span></span><span></span><span></span><span></span></div>
-        <div class="logo big" aria-label="Sushii"><span>S</span><span>U</span><span>S</span><span>H</span><span>I</span><span>I</span></div>
-        <p class="tagline">すしい · <span id="lobbyDay">Day 1</span></p>
+      <div class="lobby-title">
+        <div class="logo big" aria-label="Kawaii"><span>K</span><span>A</span><span>W</span><span>A</span><span>I</span><span>I</span></div>
+        <p class="sub">Tap the cat</p>
       </div>
-
       <div class="lobby-bottom">
-        <div class="shift-card">
-          <div class="shift-row"><span>Tonight</span><b id="shiftGuests">8 guests</b></div>
-          <div class="shift-row"><span>Menu</span><b id="shiftMenu">2 dishes</b></div>
-          <div class="shift-row"><span>Served all-time</span><b id="shiftServed">0</b></div>
-        </div>
-        <button class="btn primary enter" id="btnEnter"><span>Enter shop</span><small>Open the doors</small></button>
+        <button class="btn play" id="btnPlay"><span id="playLabel">Play</span><small id="playSub">Level 1</small></button>
         <div class="tiles">
-          <button class="btn tile" id="btnRecipes"><i class="ico" data-ico="book"></i><span>Recipes</span></button>
-          <button class="btn tile" id="btnUpgrades"><i class="ico" data-ico="up"></i><span>Upgrades</span></button>
-          <button class="btn tile" id="btnSound"><i class="ico" data-ico="sound"></i><span>Sound</span></button>
+          <button class="btn tile t-mint" id="btnLevels"><i class="ico" data-ico="grid"></i><span>Levels</span></button>
+          <button class="btn tile t-butter" id="btnShop"><i class="ico" data-ico="bag"></i><span>Shop</span></button>
+          <button class="btn tile t-lilac" id="btnSettings"><i class="ico" data-ico="gear"></i><span>Settings</span></button>
         </div>
       </div>
     </section>
 
-    <!-- game HUD -->
+    <!-- run HUD -->
     <section id="hud" class="hidden">
       <header class="topbar">
-        <button class="btn sq small" id="btnPause" aria-label="Pause"><i class="ico" data-ico="pause"></i></button>
-        <div class="chip coin-chip"><span class="coin-ico"></span><b id="hudCoins">0</b></div>
-        <div class="chip level-chip compact">
-          <div class="lv-box"><small>LV</small><b id="hudLevel">1</b></div>
-          <div class="xp"><div class="xp-track"><i id="hudXp"></i></div></div>
+        <button class="btn sq" id="btnPause" aria-label="Pause"><i class="ico" data-ico="pause"></i></button>
+        <div class="chip progress">
+          <small id="hudLevel">LV 1</small>
+          <div class="track"><i id="hudFill"></i><em id="hudMarker"></em></div>
+          <span class="flag-ico"></span>
         </div>
-        <div class="chip guests-chip"><small>Guests</small><b id="hudGuests">0/8</b></div>
+        <div class="chip coins" id="hudCoinChip"><span class="coin-ico"></span><b id="hudCoins">0</b></div>
       </header>
-      <div id="tickets"></div>
-      <div id="toast"></div>
-
-      <div id="sheet">
-        <div class="sheet-head">
-          <div class="who">
-            <b id="sheetName">Tap someone</b>
-            <small id="sheetStatus">Customers and chefs take orders from you</small>
-          </div>
-          <button class="btn sq small ghost" id="sheetClose" aria-label="Close"><i class="ico" data-ico="close"></i></button>
-        </div>
-        <div class="sheet-body" id="sheetBody"></div>
-      </div>
+      <div id="shieldBadge" class="hidden"><i class="ico" data-ico="shield"></i><b id="shieldCount">1</b></div>
+      <div id="hint" class="hidden"><b>Tap to jump</b><small>Tap again in the air to flip</small></div>
+      <div id="stamp" class="hidden"></div>
     </section>
 
-    <!-- modal -->
     <div id="modal" class="hidden">
       <div class="panel">
-        <div class="panel-head"><b id="modalTitle">Title</b><button class="btn sq small ghost" id="modalClose" aria-label="Close"><i class="ico" data-ico="close"></i></button></div>
+        <div class="panel-head"><b id="modalTitle"></b><button class="btn sq ghost" id="modalClose" aria-label="Close"><i class="ico" data-ico="close"></i></button></div>
         <div class="panel-body" id="modalBody"></div>
       </div>
     </div>
 
-    <div id="rotate">
-      <div class="rot-card"><div class="phone"></div><b>Turn your phone upright</b><small>Sushii is played in portrait</small></div>
-    </div>
+    <div id="rotate"><div class="rot-card"><div class="phone"></div><b>Turn your phone upright</b><small>Kawaii is played in portrait</small></div></div>
   </div>
   <script type="module" src="/src/main.js"></script>
 </body>
