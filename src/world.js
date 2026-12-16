@@ -30,7 +30,8 @@ export const SEATS = [
 
 export async function loadWorld(url, onProgress) {
   const gltf = await new GLTFLoader().loadAsync(url, (e) => {
-    if (e.total) onProgress?.(e.loaded / e.total);
+    // some hosts send no length: fall back to the known size of the kit
+    onProgress?.(e.loaded / (e.total || 11.7e6));
   });
   const root = gltf.scene;
   root.updateMatrixWorld(true);

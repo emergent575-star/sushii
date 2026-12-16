@@ -1316,7 +1316,8 @@ const lineTimer = setInterval(() => { $('#loadLabel').textContent = loadLines[++
 
 (async function boot() {
   try {
-    W = await loadWorld(`${import.meta.env.BASE_URL}kit.glb`, (p) => { $('#loadFill').style.width = `${Math.round(p * 90)}%`; });
+    const kit = import.meta.env.VITE_KIT || 'kit.glb';
+    W = await loadWorld(`${import.meta.env.BASE_URL}${kit}`, (p) => { $('#loadFill').style.width = `${Math.round(Math.min(1, p) * 90)}%`; });
     scene.add(W.envGroup);
     ICONS = renderIcons(W.dishTemplates);
     $('#loadFill').style.width = '100%';
