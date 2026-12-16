@@ -18,6 +18,16 @@ workflows:
         script: |
           npm run build
           npx cap sync ios
+      - name: Resolve Swift packages (with retries)
+        script: |
+          for i in 1 2 3 4 5; do
+            if xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App -derivedDataPath build; then
+              exit 0
+            fi
+            echo "Package download failed (attempt $i), retrying in 20s..."
+            sleep 20
+          done
+          exit 1
       - name: Compile app (unsigned)
         script: |
           xcodebuild \
