@@ -375,7 +375,7 @@ function doJump(double) {
 }
 function stepRun(dt) {
   runSpeed += (level.speed - runSpeed) * Math.min(1, dt * 3);
-  const xPrev = P.x, yPrev = P.y;
+  const xPrev = P.x; let yPrev = P.y;
   P.x += runSpeed * dt;
   P.invuln = Math.max(0, P.invuln - dt);
 
@@ -391,7 +391,11 @@ function stepRun(dt) {
 
   // side bumps into solids
   for (const s of level.solids) {
-    if (xPrev + HW <= s.x0 + 0.02 && P.x + HW > s.x0 && P.y < s.top - 0.12 && P.y + HH > s.bottom) {
+    if (xPrev + HW <= s.x0 + 0.02 && P.x + HW > s.x0 && P.y < s.top - 0.001 && P.y + HH > s.bottom) {
+      // ledge assist: if the paws are nearly over the top, hop up onto it instead of bonking
+      if (P.y > s.top - 0.3 && !level.solids.some((o) => o !== s && o.bottom >= s.top - 0.01 && o.x0 < s.x0 + 0.1 && o.x1 > s.x0)) {
+        P.y = yPrev = s.top; P.vy = Math.max(0, P.vy); continue;
+      }
       if (hurt('Bonk! You ran into a crate.')) { P.x = s.x0 - HW; return; }
     }
   }
